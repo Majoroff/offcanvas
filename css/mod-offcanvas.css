@@ -1,0 +1,112 @@
+/**
+ * Name:         mod_offcanvas
+ * Author:       joomla.center
+ * Created:      2026-08
+ * Author Email: info@joomla.center
+ * Author URL:   https://joomcenter.net
+ * Copyright:    (C) 2026 joomla.center
+ * License:      GNU General Public License version 2 or later
+ * Version:      1.1.7
+ */
+
+.offcanvas.offcanvas-container {
+    --offcanvas-zindex: 99999;
+    --bs-offcanvas-zindex: 99999;
+    z-index: 99999 !important;
+}
+
+/* Match the states set by Joomla's Bootstrap JS when a template ships older Bootstrap CSS. */
+.offcanvas.offcanvas-container.showing,
+.offcanvas.offcanvas-container.show:not(.hiding) {
+    transform: none;
+}
+
+.offcanvas.offcanvas-container.showing,
+.offcanvas.offcanvas-container.hiding,
+.offcanvas.offcanvas-container.show {
+    visibility: visible;
+}
+
+/* In "Module" mode this wrapper only stores the button and panel markers.
+   The already rendered source module is moved into the offcanvas by JavaScript. */
+.mod-offcanvas-host-only {
+    display: none !important;
+}
+
+body.mod-offcanvas-backdrop-visible > .offcanvas-backdrop {
+    z-index: 99998 !important;
+}
+
+.offcanvas-container .offcanvas-header {
+    justify-content: flex-end;
+}
+
+.mod-offcanvas-buttons {
+    z-index: 1000;
+    display: flex;
+    gap: 1rem;
+}
+
+.button-style-left,
+.button-style-right {
+    position: fixed;
+    top: 50%;
+    display: flex;
+    justify-content: center;
+    transform-origin: top;
+}
+
+.button-style-left {
+    left: 0;
+    flex-direction: row-reverse;
+    transform: rotate(-90deg);
+    transform-origin: left top;
+}
+
+.button-style-right {
+    right: 0;
+    transform: rotate(90deg);
+    transform-origin: right top;
+}
+
+.button-style-left button,
+.button-style-right button {
+    border-radius: 0 0 0.25rem 0.25rem;
+}
+
+.button-style-left button.ltr,
+.button-style-right button.ltr {
+    transform: rotate(180deg);
+    border-radius: 0.25rem 0.25rem 0 0;
+}
+
+.button-style-top,
+.button-style-bottom {
+    position: fixed;
+    right: 0;
+    left: 0;
+    justify-content: center;
+}
+
+.button-style-top {
+    top: 0;
+}
+
+.button-style-bottom {
+    bottom: 0;
+    align-items: flex-end;
+}
+
+.button-style-top button {
+    border-radius: 0 0 0.25rem 0.25rem;
+}
+
+.button-style-bottom button {
+    border-radius: 0.25rem 0.25rem 0 0;
+}
+
+.offcanvas-button-container .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}

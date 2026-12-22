@@ -1,0 +1,398 @@
+<?xml version="1.0"?>
+<extension type="module" method="upgrade" client="site">
+	<name>MOD_OFFCANVAS</name>
+	<author>Anton Majoroff</author>
+	<creationDate>2026-08</creationDate>
+	<authorEmail>info@joomla.center</authorEmail>
+	<authorUrl>https://joomcenter.net</authorUrl>
+	<copyright>Copyright (C) 2026 joomla.center. All rights reserved.</copyright>
+	<license>GNU General Public License version 2 or later; see LICENSE.txt</license>
+	<version>1.1.7</version>
+	<description>MOD_OFFCANVAS_DESC</description>
+	<updateservers>
+      <server type="extension" priority="1" name="Offcanvas updates">https://joomla.center/update?element=mod_offcanvas</server>
+	</updateservers>
+	<changelogurl>https://joomla.center/changelog?element=mod_offcanvas</changelogurl>
+	<scriptfile>script.php</scriptfile>
+	<files>
+		<filename module="mod_offcanvas">mod_offcanvas.php</filename>
+		<filename>index.html</filename>
+		<filename>LICENSE.txt</filename>
+		<filename>script.php</filename>
+		<folder>fields</folder>
+		<folder>language</folder>
+		<folder>tmpl</folder>
+		<folder>css</folder>
+		<folder>js</folder>
+	</files>
+	<languages folder="language">
+		<language tag="en-GB">en-GB/mod_offcanvas.ini</language>
+		<language tag="en-GB">en-GB/mod_offcanvas.sys.ini</language>
+		<language tag="ru-RU">ru-RU/mod_offcanvas.ini</language>
+		<language tag="ru-RU">ru-RU/mod_offcanvas.sys.ini</language>
+	</languages>
+	<config>
+		<fields name="params">
+			<fieldset name="basic" addfieldpath="/modules/mod_offcanvas/fields">
+				<field
+					name="offcanvas-contenttype"
+					type="list"
+					label="MOD_OFFCANVAS_CONTENTTYPE"
+					description="MOD_OFFCANVAS_CONTENTTYPE-DESC"
+					layout=""
+					default="0"
+					filter="integer"
+				>
+					<option value="0">MOD_OFFCANVAS_CONTENTTYPE-MODULE</option>
+					<option value="1">MOD_OFFCANVAS_CONTENTTYPE-CONTENTPAGE</option>
+					<option value="2">MOD_OFFCANVAS_CONTENTTYPE-USERCONTENT</option>
+				</field>
+
+				<field
+					name="class"
+					type="text"
+					label="MOD_OFFCANVAS_CLASSID"
+					required="true"
+					default=".copied-content"
+					disabled="false"
+					readonly="false"
+					class=""
+					filter="RAW"
+					description="MOD_OFFCANVAS_CLASSID-DESC"
+					showon="offcanvas-contenttype:1"
+				>
+				</field>
+
+				<field
+					name="koll"
+					type="radio"
+					label="MOD_OFFCANVAS_KOLL"
+					layout="joomla.form.field.radio.switcher"
+					description="MOD_OFFCANVAS_KOLL-DESC"
+					default="0"
+					filter="integer"
+					showon="offcanvas-contenttype:1"
+				>
+					<option value="0">MOD_OFFCANVAS_ONE</option>
+					<option value="1">MOD_OFFCANVAS_ALL</option>
+				</field>
+
+				<field
+					name="what"
+					type="radio"
+					layout="joomla.form.field.radio.switcher"
+					label="MOD_OFFCANVAS_WHAT"
+					required="false"
+					default="1"
+					description="MOD_OFFCANVAS_WHAT-DESC"
+					validate="options"
+					showon="offcanvas-contenttype:1"
+				>
+					<option value="0">MOD_OFFCANVAS_ALLELEMENTS</option>
+					<option value="1">MOD_OFFCANVAS_EBEDDEDELSEMENTS</option>
+				</field>
+
+
+				<field
+					name="polz-content"
+					type="editor"
+					label="MOD_OFFCANVAS_POLZCONTENT"
+					required="false"
+					default=""
+					description="MOD_OFFCANVAS_POLZCONTENT-DESC"
+					showon="offcanvas-contenttype:2"
+					filter="safehtml"
+					buttons="true"
+					hide="pagebreak,readmore"
+					width="100%"
+					rows="10"
+					cols="30"
+					editor="tinyMCE"
+				>
+				</field>
+
+				<field
+					name="offcanvas-moduleid"
+					type="ModalSelect"
+					label="MOD_OFFCANVAS_MODULEID-NAME"
+					description="MOD_OFFCANVAS_MODULEID-DESC"
+					urlSelect="index.php?option=com_modules&amp;view=modules&amp;layout=modal&amp;tmpl=component"
+					select="true"
+					iconSelect="fa fa-external-link"
+					showon="offcanvas-contenttype:0"
+				/>
+				<field
+					name="offcanvas-modulemode"
+					type="list"
+					label="MOD_OFFCANVAS_MODULEMODE-NAME"
+					description="MOD_OFFCANVAS_MODULEMODE-DESC"
+					default="render"
+					filter="cmd"
+					showon="offcanvas-contenttype:0"
+				>
+					<option value="render">MOD_OFFCANVAS_MODULEMODE-RENDER</option>
+					<option value="move">MOD_OFFCANVAS_MODULEMODE-MOVE</option>
+				</field>
+				<!--
+				<field
+					name="offcanvas-moduleid2"
+					type="ModalSelect"
+					label="MOD_OFFCANVAS_MODULEID-NAME"
+					description="MOD_OFFCANVAS_MODULEID-DESC"
+					urlSelect="index.php?option=com_modules&amp;view=modules&amp;layout=modal&amp;tmpl=component"
+					select="true"
+					iconSelect="fa fa-external-link"
+					showon="offcanvas-contenttype:0"
+				/>
+				-->
+				<field
+					name="filteringspacer1"
+					type="spacer"
+					hr="true"
+				/>
+				<field
+					name="offcanvas-where"
+					type="list"
+					label="MOD_OFFCANVAS_WHERE-NAME"
+					description="MOD_OFFCANVAS_WHERE-DESC"
+					layout=""
+					default="991"
+					filter="integer"
+				>
+					<option value="575">MOD_OFFCANVAS_WHERE-575</option>
+					<option value="767">MOD_OFFCANVAS_WHERE-767</option>
+					<option value="991">MOD_OFFCANVAS_WHERE-991</option>
+					<option value="1199">MOD_OFFCANVAS_WHERE-1199</option>
+					<option value="5000">MOD_OFFCANVAS_WHERE-5000</option>
+				</field>
+				<field
+					name="offcanvas-buttonposition"
+					type="list"
+					label="MOD_OFFCANVAS_BUTTONPOSITION-NAME"
+					description="MOD_OFFCANVAS_BUTTONPOSITION-DESC"
+					layout=""
+					default="1"
+				>
+					<option value="button-style-left">MOD_OFFCANVAS_BUTTONPOSITION-LEFT</option>
+					<option value="button-style-right">MOD_OFFCANVAS_BUTTONPOSITION-RIGHT</option>
+					<option value="button-style-top">MOD_OFFCANVAS_BUTTONPOSITION-TOP</option>
+					<option value="button-style-bottom">MOD_OFFCANVAS_BUTTONPOSITION-BOTTOM</option>
+					<option value="button-style-module">MOD_OFFCANVAS_BUTTONPOSITION-MODULEPOS</option>
+					<option value="button-style-position">MOD_OFFCANVAS_BUTTONPOSITION-OTHERPOS</option>
+				</field>
+
+				<field
+					name="offcanvas-buttonmoduleposition"
+					type="OffcanvasPosition"
+					label="MOD_OFFCANVAS_BUTTONMODULEPOSITION-NAME"
+					description="MOD_OFFCANVAS_BUTTONMODULEPOSITION-DESC"
+					client="site"
+					showon="offcanvas-buttonposition:button-style-position"
+					filter="string"
+				>
+					<option value="">MOD_OFFCANVAS_BUTTONMODULEPOSITION-SELECT</option>
+				</field>
+
+				<field
+					name="offcanvas-buttonpositiontext"
+					type="list"
+					label="MOD_OFFCANVAS_BUTTONPOSITIONTEXT"
+					description="MOD_OFFCANVAS_BUTTONPOSITIONTEXT-DESC"
+					layout=""
+					default="1"
+					showon="offcanvas-buttonposition:button-style-left,button-style-right"
+				>
+					<option value="ltr">MOD_OFFCANVAS_BUTTONPOSITIONTEXT-LTR</option>
+					<option value="rtl">MOD_OFFCANVAS_BUTTONPOSITIONTEXT-RTL</option>
+				</field>
+
+				<field
+					name="offcanvas-buttontext"
+					type="text"
+					label="MOD_OFFCANVAS_BUTTONTEXT-NAME"
+					description="MOD_OFFCANVAS_BUTTONTEXT-DESC"
+					required="false"
+					default="Button"
+					disabled="false"
+					readonly="false"
+					class=""
+					filter="RAW"
+				>
+				</field>
+
+
+				<field
+					name="offcanvas-buttonicon"
+					type="text"
+					label="MOD_OFFCANVAS_BUTTONICON"
+					description="MOD_OFFCANVAS_BUTTONICON-DESC"
+					required="false"
+					default=""
+					disabled="false"
+					readonly="false"
+					class=""
+					filter="RAW"
+				>
+				</field>
+
+
+				<field
+					name="offcanvas-buttonstyle"
+					type="list"
+					label="MOD_OFFCANVAS_BUTTONSTYLE-NAME"
+					description="MOD_OFFCANVAS_BUTTONSTYLE-DESC"
+					layout=""
+					default="btn-primary"
+				>
+					<option value="btn-primary">MOD_OFFCANVAS_BUTTONSTYLE-PRIMARY</option>
+					<option value="btn-secondary">MOD_OFFCANVAS_BUTTONSTYLE-SECONDARY</option>
+					<option value="btn-success">MOD_OFFCANVAS_BUTTONSTYLE-SUCCESS</option>
+					<option value="btn-danger">MOD_OFFCANVAS_BUTTONSTYLE-DANGER</option>
+					<option value="btn-warning">MOD_OFFCANVAS_BUTTONSTYLE-WARNING</option>
+					<option value="btn-info">MOD_OFFCANVAS_BUTTONSTYLE-INFO</option>
+					<option value="btn-light">MOD_OFFCANVAS_BUTTONSTYLE-LIGHT</option>
+					<option value="btn-dark">MOD_OFFCANVAS_BUTTONSTYLE-DARK</option>
+					<option value="btn-link">MOD_OFFCANVAS_BUTTONSTYLE-LINK</option>
+				</field>
+				<field
+					name="offcanvas-buttonsize"
+					type="list"
+					label="MOD_OFFCANVAS_BUTTONSIZE-NAME"
+					description="MOD_OFFCANVAS_BUTTONSTYLE-DESC"
+					layout=""
+					default=""
+				>
+					<option value="">MOD_OFFCANVAS_BUTTONSIZE-DEFAULT</option>
+					<option value="btn-sm">MOD_OFFCANVAS_BUTTONSIZE-SMALL</option>
+					<option value="btn-lg">MOD_OFFCANVAS_BUTTONSIZE-BIG</option>
+				</field>
+
+				<field
+					name="filteringspacer2"
+					type="spacer"
+					hr="true"
+				/>
+
+				<field
+					name="offcanvas-posstyle"
+					type="list"
+					label="MOD_OFFCANVAS_POSSTYLE-NAME"
+					description="MOD_OFFCANVAS_POSSTYLE-DESC"
+					layout=""
+					default="offcanvas-start"
+				>
+					<option value="offcanvas-start">MOD_OFFCANVAS_POSSTYLE-LEFT</option>
+					<option value="offcanvas-end">MOD_OFFCANVAS_POSSTYLE-RIGHT</option>
+					<option value="offcanvas-top">MOD_OFFCANVAS_POSSTYLE-TOP</option>
+					<option value="offcanvas-bottom">MOD_OFFCANVAS_POSSTYLE-BOTTOM</option>
+				</field>
+				<field
+					name="offcanvas-background"
+					type="radio"
+					label="MOD_OFFCANVAS_BACKGROUND-NAME"
+					description="MOD_OFFCANVAS_BACKGROUND-DESC"
+					layout="joomla.form.field.radio.switcher"
+					default="true"
+				>
+					<option value="false">MOD_OFFCANVAS_BACKGROUND-NO</option>
+					<option value="true">MOD_OFFCANVAS_BACKGROUND-YES</option>
+				</field>
+				<field
+					name="offcanvas-backgroundscroll"
+					type="radio"
+					label="MOD_OFFCANVAS_BACKGROUNDSCROLL-NAME"
+					description="MOD_OFFCANVAS_BACKGROUNDSCROLL-DESC"
+					layout="joomla.form.field.radio.switcher"
+					default="true"
+				>
+					<option value="false">MOD_OFFCANVAS_BACKGROUNDSCROLL-NO</option>
+					<option value="true">MOD_OFFCANVAS_BACKGROUNDSCROLL-YES</option>
+				</field>
+				<field
+					name="offcanvas-bootstraponcss"
+					type="radio"
+					label="MOD_OFFCANVAS_BOOTSTRAPONCSS-NAME"
+					description="MOD_OFFCANVAS_BOOTSTRAPONCSS-DESC"
+					layout="joomla.form.field.radio.switcher"
+					default="0"
+					filter="integer"
+				>
+					<option value="0">MOD_OFFCANVAS_BOOTSTRAPONCSS-NO</option>
+					<option value="1">MOD_OFFCANVAS_BOOTSTRAPONCSS-YES</option>
+				</field>
+
+				<field
+					name="css"
+					type="textarea"
+					label="MOD_OFFCANVAS_CSS"
+					description="MOD_OFFCANVAS_CSS-DESC"
+					required="false"
+					default=""
+					width="100%"
+					rows="10"
+					cols="30"
+					class="tbl"
+					readonly="false"
+					disabled="false"
+					filter="raw">
+				</field>
+			</fieldset>
+
+			<fieldset name="advanced">
+				<field
+					name="prepare_content"
+					type="radio"
+					layout="joomla.form.field.radio.switcher"
+					label="MOD_OFFCANVAS_PLAGINS-NAME"
+					description="MOD_OFFCANVAS_PLAGINS-DESC"
+					default="0"
+					filter="integer"
+				>
+					<option value="0">MOD_OFFCANVAS_PLAGINS-NO</option>
+					<option value="1">MOD_OFFCANVAS_PLAGINS-YES</option>
+				</field>
+				<field
+					name="layout"
+					type="modulelayout"
+					label="JFIELD_ALT_LAYOUT_LABEL"
+					class="form-select"
+					validate="moduleLayout"
+				/>
+				<field
+					name="moduleclass_sfx"
+					type="textarea"
+					label="COM_MODULES_FIELD_MODULECLASS_SFX_LABEL"
+					rows="3"
+					validate="CssIdentifier"
+					default="offcanvas-wrapper"
+				/>
+				<field
+					name="cache"
+					type="list"
+					label="COM_MODULES_FIELD_CACHING_LABEL"
+					default="1"
+					filter="integer"
+					validate="options"
+				>
+					<option value="1">JGLOBAL_USE_GLOBAL</option>
+					<option value="0">COM_MODULES_FIELD_VALUE_NOCACHING</option>
+				</field>
+				<field
+					name="cache_time"
+					type="number"
+					label="COM_MODULES_FIELD_CACHE_TIME_LABEL"
+					default="900"
+					filter="integer"
+				/>
+				<field
+					name="cachemode"
+					type="hidden"
+					default="static"
+				>
+					<option value="static"></option>
+				</field>
+
+			</fieldset>
+		</fields>
+	</config>
+</extension>
